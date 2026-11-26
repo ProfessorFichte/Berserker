@@ -21,9 +21,12 @@ import net.minecraft.data.server.recipe.RecipeExporter;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemConvertible;
 import net.minecraft.item.Items;
+import net.minecraft.data.server.recipe.CookingRecipeJsonBuilder;
+import net.minecraft.recipe.*;
 import net.minecraft.recipe.book.RecipeCategory;
 import net.minecraft.registry.RegistryWrapper;
 import net.minecraft.registry.tag.ItemTags;
+import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.tag.TagKey;
 import net.minecraft.util.Identifier;
 import net.spell_engine.api.datagen.SimpleSoundGeneratorV2;
@@ -183,8 +186,20 @@ public class BerserkerDataGen implements DataGeneratorEntrypoint {
 
         }
         List<String> armoryKeywords = List.of("warlord");
+        private void lneWeaponThemeTags() {
+            var enderDragon = getOrCreateTagBuilder(TagKey.of(RegistryKeys.ITEM, Identifier.of("loot_n_explore", "weapon_themes/ender_dragon")));
+            enderDragon.addOptional(Identifier.of("berserker_rpg:ender_dragon_berserker_axe"));
+            var wither = getOrCreateTagBuilder(TagKey.of(RegistryKeys.ITEM, Identifier.of("loot_n_explore", "weapon_themes/wither")));
+            wither.addOptional(Identifier.of("berserker_rpg:wither_berserker_axe"));
+            var glacial = getOrCreateTagBuilder(TagKey.of(RegistryKeys.ITEM, Identifier.of("loot_n_explore", "weapon_themes/glacial")));
+            glacial.addOptional(Identifier.of("berserker_rpg:glacial_berserker_axe"));
+            var elderGuardian = getOrCreateTagBuilder(TagKey.of(RegistryKeys.ITEM, Identifier.of("loot_n_explore", "weapon_themes/elder_guardian")));
+            elderGuardian.addOptional(Identifier.of("berserker_rpg:elder_guardian_berserker_axe"));
+        }
+
         @Override
         protected void configure(RegistryWrapper.WrapperLookup wrapperLookup) {
+            lneWeaponThemeTags();
             generateBerserkerAxeTags(WeaponsRegister.entries.stream().filter(entry -> entry.name().contains("berserker_axe")).toList());
             generateGeneralWeaponTags(WeaponsRegister.entries.stream().filter(entry -> !entry.name().contains("berserker_axe")).toList());
             var armorTagOptions1 = new ArmorOptions(false, true);
@@ -252,8 +267,18 @@ public class BerserkerDataGen implements DataGeneratorEntrypoint {
                     Items.NETHERITE_SCRAP);
         }
 
+        private static <T extends AbstractCookingRecipe> void offerCooking(RecipeExporter exporter, String method, RecipeSerializer<T> serializer, AbstractCookingRecipe.RecipeFactory<T> factory,
+                                                                           List<ItemConvertible> inputs, RecipeCategory category, ItemConvertible output, float experience, int cookingTime, String group) {
+            for (ItemConvertible input : inputs) {
+                CookingRecipeJsonBuilder.create(Ingredient.ofItems(input), category, output, experience, cookingTime, serializer, factory)
+                        .group(group)
+                        .criterion(hasItem(input), conditionsFromItem(input))
+                        .offerTo(exporter, Identifier.of(MOD_ID, getItemPath(output) + "_from_" + method + "_" + getItemPath(input)));
+            }
+        }
+
         private static void disassembleArmor(RecipeExporter exporter, Armor.Set armorSet, Item output) {
-            FabricRecipeProvider.offerSmelting(exporter,
+            offerCooking(exporter, "smelting", RecipeSerializer.SMELTING, SmeltingRecipe::new,
                     armorSet.pieces(),
                     RecipeCategory.MISC,
                     output,
@@ -261,7 +286,7 @@ public class BerserkerDataGen implements DataGeneratorEntrypoint {
                     UNSMELT_TIME,
                     "disassemble"
             );
-            FabricRecipeProvider.offerBlasting(exporter,
+            offerCooking(exporter, "blasting", RecipeSerializer.BLASTING, BlastingRecipe::new,
                     armorSet.pieces(),
                     RecipeCategory.MISC,
                     output,
@@ -272,7 +297,7 @@ public class BerserkerDataGen implements DataGeneratorEntrypoint {
         }
 
         private static void disassemble(RecipeExporter exporter, List<ItemConvertible> items, Item output) {
-            FabricRecipeProvider.offerSmelting(exporter,
+            offerCooking(exporter, "smelting", RecipeSerializer.SMELTING, SmeltingRecipe::new,
                     items,
                     RecipeCategory.MISC,
                     output,
@@ -280,7 +305,7 @@ public class BerserkerDataGen implements DataGeneratorEntrypoint {
                     UNSMELT_TIME,
                     "disassemble"
             );
-            FabricRecipeProvider.offerBlasting(exporter,
+            offerCooking(exporter, "blasting", RecipeSerializer.BLASTING, BlastingRecipe::new,
                     items,
                     RecipeCategory.MISC,
                     output,
