@@ -148,28 +148,28 @@ public class WeaponsRegister {
                     .translatedName("Dragons Conquest")
                     .attribute(AttributeModifier.multiply(Objects.requireNonNull(Identifier.tryParse("mrpg_lib:rage_modifier")),0.10F))
                     .attribute(AttributeModifier.bonus(SpellSchools.ARCANE.id, lneWeaponSpellPower))
-                    .withAdditionalSpell("loot_n_explore:dragonclaw")
+                    .withAdditionalSpell(MrpgLibSpells.dragonclaw_melee.id().toString())
                     .rarity = Rarity.RARE;
             berserker_axes( "elder_guardian_berserker_axe",
                     Weapon.CustomMaterial.matching(ToolMaterials.NETHERITE, () -> Ingredient.ofItems(Items.PRISMARINE_SHARD)),lneAxeAttackDamage)
                     .translatedName("Sunken Captain")
                     .attribute(AttributeModifier.multiply(Objects.requireNonNull(Identifier.tryParse("mrpg_lib:rage_modifier")),0.10F))
                     .attribute(AttributeModifier.bonus(MoreSpellSchools.WATER.id, lneWeaponSpellPower))
-                    .withAdditionalSpell("loot_n_explore:waterbomb")
+                    .withAdditionalSpell(MrpgLibSpells.waterbomb_melee.id().toString())
                     .rarity = Rarity.RARE;
             berserker_axes( "wither_berserker_axe",
                     Weapon.CustomMaterial.matching(ToolMaterials.NETHERITE, () -> Ingredient.ofItems(Items.BONE)),lneAxeAttackDamage)
                     .translatedName("Soul Ripper")
                     .attribute(AttributeModifier.multiply(Objects.requireNonNull(Identifier.tryParse("mrpg_lib:rage_modifier")),0.10F))
                     .attribute(AttributeModifier.bonus(SpellSchools.SOUL.id, lneWeaponSpellPower))
-                    .withAdditionalSpell("loot_n_explore:wither_pulse")
+                    .withAdditionalSpell(MrpgLibSpells.wither_pulse_melee.id().toString())
                     .rarity = Rarity.RARE;
             berserker_axes( "glacial_berserker_axe",
                     Weapon.CustomMaterial.matching(ToolMaterials.NETHERITE, () -> Ingredient.ofItems(Items.ICE)),lneAxeAttackDamage)
                     .translatedName("Norse Raid Axe")
                     .attribute(AttributeModifier.multiply(Objects.requireNonNull(Identifier.tryParse("mrpg_lib:rage_modifier")),0.10F))
                     .attribute(AttributeModifier.bonus(SpellSchools.FROST.id, lneWeaponSpellPower))
-                    .withAdditionalSpell("loot_n_explore:avalanche")
+                    .withAdditionalSpell(MrpgLibSpells.avalanche_melee.id().toString())
                     .rarity = Rarity.RARE;
 // ADD THIS IN LNE OR BERSERKER LNE MOD
             /*
