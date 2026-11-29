@@ -1,17 +1,18 @@
 modLoader = "javafml"
 loaderVersion = "[4,)"
-#issueTrackerURL = ""
+issueTrackerURL = "https://github.com/ProfessorFichte/Berserker/issues"
 license = "ARR"
 
 [[mods]]
 modId = "berserker_rpg"
 version = "${version}"
 displayName = "Berserker"
+displayURL = "https://modrinth.com/mod/berserker-rpg-class"
 authors = "Fichte"
 description = '''
 Enter a wild, relentless battle trance as a Berserker! Spell Engine Add-On
 '''
-#logoFile = "icon.png"
+logoFile = "assets/berserker_rpg/icon.png"
 
 [[dependencies.berserker_rpg]]
 modId = "neoforge"
@@ -46,6 +47,34 @@ modId = "mrpg_lib"
 type = "required"
 versionRange = "[${more_rpg_library_version},)"
 ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.berserker_rpg]]
+modId = "spell_power"
+type = "required"
+versionRange = "[${spell_power_version},)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.berserker_rpg]]
+modId = "armory_rpgs"
+type = "optional"
+versionRange = "[0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.berserker_rpg]]
+modId = "arsenal"
+type = "optional"
+versionRange = "[0,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.berserker_rpg]]
+modId = "mrpgc_skill_tree"
+type = "optional"
+versionRange = "[0,)"
+ordering = "NONE"
 side = "BOTH"
 
 [[mixins]]

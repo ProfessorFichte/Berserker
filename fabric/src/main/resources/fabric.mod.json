@@ -2,13 +2,15 @@
 	"schemaVersion": 1,
 	"id": "berserker_rpg",
 	"version": "${version}",
-	"name": "Berserker Class Mod",
+	"name": "Berserker",
 	"description": "Enter a wild, relentless battle trance as a Berserker! Spell Engine Add-On",
 	"authors": [
 		"Fichte"
 	],
 	"contact": {
-		"sources": "https://github.com/ProfessorFichte"
+		"homepage": "https://modrinth.com/mod/berserker-rpg-class",
+		"sources": "https://github.com/ProfessorFichte/Berserker",
+		"issues": "https://github.com/ProfessorFichte/Berserker/issues"
 	},
 	"license": "ARR",
 	"icon": "assets/berserker_rpg/icon.png",
@@ -41,12 +43,18 @@
 		"mrpg_lib": ">=${more_rpg_library_version}"
 	},
 	"suggests": {
-		"better_combat": "*"
+		"bettercombat": "*",
+		"armory_rpgs": "*",
+		"arsenal": "*",
+		"mrpgc_skill_tree": "*"
 	},
 	"custom": {
 		"modmenu": {
 			"links": {
-				"modmenu.discord": "https://discord.gg/AShKd5XrTu"
+				"modmenu.discord": "https://discord.gg/AShKd5XrTu",
+				"modmenu.kofi": "https://ko-fi.com/fichteee",
+				"modmenu.modrinth": "https://modrinth.com/mod/berserker-rpg-class",
+				"modmenu.curseforge": "https://www.curseforge.com/minecraft/mc-mods/berserker-rpg-class"
 			}
 		}
 	}
