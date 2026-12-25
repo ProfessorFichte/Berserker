@@ -3,6 +3,12 @@
 All notable changes to Berserker are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [3.2.2+1.21.1]
+
+### Fixed
+
+- Fixed Blood Sacrifice leaving the player at exactly 0 health when its cost matched the remaining health
+
 ## [3.2.1+1.21.1]
 
 ### Added

@@ -32,7 +32,7 @@ public class BloodSacrificeEffect extends StatusEffect {
             double amount = modifier * attack_damage;
             float self_damage_calc = (float) (amount * tweaksConfig.value.bloody_strike_self_damage);
             if(actual_health_player > 1.0F){
-                if(self_damage_calc > actual_health_player){
+                if(self_damage_calc >= actual_health_player){
                     entity.setHealth(0.5F);
                 }else{
                     entity.setHealth(actual_health_player- self_damage_calc);
