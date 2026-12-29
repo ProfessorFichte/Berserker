@@ -19,9 +19,6 @@ import java.util.concurrent.CompletableFuture;
 
 import static net.berserker_rpg.BerserkerClassMod.MOD_ID;
 
-/**
- * Provider for crafting recipes that require mod load conditions
- */
 public class BerserkerConditionalRecipeProvider implements DataProvider {
 
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -46,10 +43,6 @@ public class BerserkerConditionalRecipeProvider implements DataProvider {
     }
 
     private void generateRecipes() {
-        // ==========================================
-        // AETERNIUM BERSERKER AXE (Better End)
-        // ==========================================
-
         Item aeterniumAxe = WeaponsRegister.entries.stream()
                 .filter(e -> e.id().getPath().equals("aeternium_berserker_axe"))
                 .findFirst()
@@ -79,14 +72,12 @@ public class BerserkerConditionalRecipeProvider implements DataProvider {
         JsonObject recipe = new JsonObject();
         recipe.addProperty("type", "minecraft:crafting_shaped");
 
-        // Pattern
         JsonArray pattern = new JsonArray();
         pattern.add(pattern1);
         pattern.add(pattern2);
         pattern.add(pattern3);
         recipe.add("pattern", pattern);
 
-        // Key
         JsonObject key = new JsonObject();
         JsonObject key1Obj = new JsonObject();
         key1Obj.addProperty("item", item1);
@@ -97,7 +88,6 @@ public class BerserkerConditionalRecipeProvider implements DataProvider {
         key.add(key2, key2Obj);
         recipe.add("key", key);
 
-        // Result
         JsonObject resultObj = new JsonObject();
         resultObj.addProperty("id", net.minecraft.registry.Registries.ITEM.getId(result).toString());
         recipe.add("result", resultObj);
@@ -108,7 +98,6 @@ public class BerserkerConditionalRecipeProvider implements DataProvider {
     private JsonObject buildRecipeJson(ConditionalRecipe recipe) {
         JsonObject json = recipe.recipeJson;
 
-        // Add Fabric load conditions
         JsonArray fabricLoadConditions = new JsonArray();
         JsonObject fabricCondition = new JsonObject();
         fabricCondition.addProperty("condition", "fabric:all_mods_loaded");
@@ -117,19 +106,16 @@ public class BerserkerConditionalRecipeProvider implements DataProvider {
         fabricCondition.add("values", modValues);
         fabricLoadConditions.add(fabricCondition);
 
-        // Add NeoForge conditions
         JsonArray neoforgeConditions = new JsonArray();
         JsonObject neoforgeCondition = new JsonObject();
         neoforgeCondition.addProperty("type", "neoforge:mod_loaded");
         neoforgeCondition.addProperty("modid", recipe.requiredMod);
         neoforgeConditions.add(neoforgeCondition);
 
-        // Build final JSON with conditions at the top
         JsonObject finalJson = new JsonObject();
         finalJson.add("fabric:load_conditions", fabricLoadConditions);
         finalJson.add("neoforge:conditions", neoforgeConditions);
 
-        // Copy all other properties
         json.entrySet().forEach(entry -> finalJson.add(entry.getKey(), entry.getValue()));
 
         return finalJson;

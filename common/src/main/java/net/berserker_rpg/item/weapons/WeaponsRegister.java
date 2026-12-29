@@ -69,7 +69,6 @@ public class WeaponsRegister {
 
     public static float berserker_axe_attackSpeed = -3.1f;
 
-    //BERSERKER-AXE
     private static Weapon.Entry berserker_axes(String name, Weapon.CustomMaterial material, float damage) {
         return entry(name, material, BerserkerAxeItem::new, new WeaponConfig(damage, berserker_axe_attackSpeed), Equipment.WeaponType.DOUBLE_AXE)
                 .spellContainer(SpellContainers.forMeleeWeapon().withSpellId(MrpgLibSpells.decapitate.id()));
@@ -116,7 +115,6 @@ public class WeaponsRegister {
     private static final String LNE = "loot_n_explore";
     private static final float lneWeaponSpellPower = 2.0F;
     private static final float lneAxeAttackDamage = 15.0F;
-    //Registration
     public static void register(Map<String, WeaponConfig> configs) {
         if(Platform.util().isModLoaded(BETTER_NETHER) || BerserkerClassMod.tweaksConfig.value.ignore_items_required_mods){
             var repair = ingredient("betternether:nether_ruby", Platform.util().isModLoaded(BETTER_NETHER), Items.NETHERITE_INGOT);
@@ -171,22 +169,6 @@ public class WeaponsRegister {
                     .attribute(AttributeModifier.bonus(SpellSchools.FROST.id, lneWeaponSpellPower))
                     .withAdditionalSpell(MrpgLibSpells.avalanche_melee.id().toString())
                     .rarity = Rarity.RARE;
-// ADD THIS IN LNE OR BERSERKER LNE MOD
-            /*
-            Identifier itemIdG = Identifier.of("loot_n_explore", "elder_guardian_axe");
-            Identifier itemId0 = Identifier.of("berserker_rpg", "ender_dragon_berserker_axe");
-            Identifier itemId1 = Identifier.of("berserker_rpg", "glacial_berserker_axe");
-            Identifier itemId2 = Identifier.of("berserker_rpg", "wither_berserker_axe");
-            Identifier itemId3 = Identifier.of("berserker_rpg", "elder_guardian_berserker_axe");
-
-
-            ItemGroupEvents.modifyEntriesEvent(Group.RPG_LOOT_KEY).register((content) -> {
-                content.addAfter(Registries.ITEM.get(itemIdG),Registries.ITEM.get(itemId0));
-                content.addAfter(Registries.ITEM.get(itemIdG),Registries.ITEM.get(itemId1));
-                content.addAfter(Registries.ITEM.get(itemIdG),Registries.ITEM.get(itemId2));
-                content.addAfter(Registries.ITEM.get(itemIdG),Registries.ITEM.get(itemId3));
-            });
-            */
         }
         if (Platform.util().isModLoaded(ARSENAL) || BerserkerClassMod.tweaksConfig.value.ignore_items_required_mods) {
             var uniqueBerserkerAxe1 = groupKey(berserker_axes( "unique_berserker_axe_1",
@@ -214,9 +196,8 @@ public class WeaponsRegister {
         Weapon.register(configs, entries, BerserkerGroup.BERSERKER_KEY);
     }
 
-    /// Same deal as {@link net.berserker_rpg.item.armor.Armors#forEachGroupOverride}: a weapon pushed
-    /// into a different creative tab still lands in {@link BerserkerGroup#BERSERKER_KEY} first via
-    /// {@link Weapon#register}, so each platform has to move it over using its own item-group API.
+    // Weapons shown in another creative tab still land in BerserkerGroup.BERSERKER_KEY first,
+    // so each loader has to move them itself.
     public static void forEachGroupOverride(GroupOverrideConsumer consumer) {
         for (var override : groupOverrides.entrySet()) {
             consumer.accept(override.getKey().item(), override.getValue());

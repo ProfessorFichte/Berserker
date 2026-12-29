@@ -318,11 +318,8 @@ public class Armors {
         Armor.register(configs, entries, BerserkerGroup.BERSERKER_KEY);
     }
 
-    /// Sets pushed into a different creative tab (e.g. Armory RPGs compat) still land in the
-    /// default {@link BerserkerGroup#BERSERKER_KEY} tab first, since that's the tab passed to
-    /// {@link Armor#register}. Each platform has to pull them back out and add them to the real
-    /// target tab itself, since Fabric's item group content API and NeoForge's aren't portable
-    /// through a shared interface.
+    // Sets shown in another creative tab still land in BerserkerGroup.BERSERKER_KEY first,
+    // so each loader has to move them itself.
     public static void forEachGroupOverride(GroupOverrideConsumer consumer) {
         for (var override : groupOverrides.entrySet()) {
             consumer.accept(override.getKey().armorSet().pieces(), override.getValue());

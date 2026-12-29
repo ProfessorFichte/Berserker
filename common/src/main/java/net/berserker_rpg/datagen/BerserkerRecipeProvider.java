@@ -42,11 +42,6 @@ public class BerserkerRecipeProvider extends FabricRecipeProvider {
 
     @Override
     public void generate(RecipeExporter exporter) {
-        // ==========================================
-        // BERSERKER AXES - VANILLA MATERIALS
-        // ==========================================
-
-        // Flint Berserker Axe
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, WeaponsRegister.flint_berserker_axe.item())
                 .pattern("WW ")
                 .pattern("WR ")
@@ -56,7 +51,6 @@ public class BerserkerRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(Items.FLINT), conditionsFromItem(Items.FLINT))
                 .offerTo(exporter, Identifier.of(MOD_ID, "flint_berserker_axe"));
 
-        // Stone Berserker Axe
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, WeaponsRegister.stone_berserker_axe.item())
                 .pattern("WW ")
                 .pattern("WR ")
@@ -66,7 +60,6 @@ public class BerserkerRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(Items.COBBLESTONE), conditionsFromItem(Items.COBBLESTONE))
                 .offerTo(exporter, Identifier.of(MOD_ID, "stone_berserker_axe"));
 
-        // Iron Berserker Axe
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, WeaponsRegister.iron_berserker_axe.item())
                 .pattern("WW ")
                 .pattern("WR ")
@@ -76,7 +69,6 @@ public class BerserkerRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(Items.IRON_INGOT), conditionsFromItem(Items.IRON_INGOT))
                 .offerTo(exporter, Identifier.of(MOD_ID, "iron_berserker_axe"));
 
-        // Golden Berserker Axe
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, WeaponsRegister.golden_berserker_axe.item())
                 .pattern("WW ")
                 .pattern("WR ")
@@ -86,7 +78,6 @@ public class BerserkerRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(Items.GOLD_INGOT), conditionsFromItem(Items.GOLD_INGOT))
                 .offerTo(exporter, Identifier.of(MOD_ID, "golden_berserker_axe"));
 
-        // Diamond Berserker Axe
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, WeaponsRegister.diamond_berserker_axe.item())
                 .pattern("WW ")
                 .pattern("WR ")
@@ -96,18 +87,6 @@ public class BerserkerRecipeProvider extends FabricRecipeProvider {
                 .criterion(hasItem(Items.DIAMOND), conditionsFromItem(Items.DIAMOND))
                 .offerTo(exporter, Identifier.of(MOD_ID, "diamond_berserker_axe"));
 
-        // ==========================================
-        // BERSERKER AXES - MODDED MATERIALS
-        // ==========================================
-        // Note: Modded material axes (aeternium, etc.) are created via the shaped recipe JSON directly
-        // because we need to handle load conditions properly for cross-mod items.
-        // These will be generated separately via the smithing recipe provider if they use smithing.
-
-        // ==========================================
-        // WILDLING ARMOR SET
-        // ==========================================
-
-        // Wildling Head
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, Armors.wildlingArmorSet.armorSet().head)
                 .pattern("R R")
                 .pattern("WRW")
@@ -117,7 +96,6 @@ public class BerserkerRecipeProvider extends FabricRecipeProvider {
                 .criterion("has_wolf_fur", conditionsFromTag(WOLF_FUR_TAG))
                 .offerTo(exporter, Identifier.of(MOD_ID, "wildling_head"));
 
-        // Wildling Chest
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, Armors.wildlingArmorSet.armorSet().chest)
                 .pattern("R R")
                 .pattern("WRW")
@@ -128,7 +106,6 @@ public class BerserkerRecipeProvider extends FabricRecipeProvider {
                 .criterion("has_wolf_fur", conditionsFromTag(WOLF_FUR_TAG))
                 .offerTo(exporter, Identifier.of(MOD_ID, "wildling_chest"));
 
-        // Wildling Legs
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, Armors.wildlingArmorSet.armorSet().legs)
                 .pattern("WRW")
                 .pattern("R R")
@@ -139,7 +116,6 @@ public class BerserkerRecipeProvider extends FabricRecipeProvider {
                 .criterion("has_wolf_fur", conditionsFromTag(WOLF_FUR_TAG))
                 .offerTo(exporter, Identifier.of(MOD_ID, "wildling_legs"));
 
-        // Wildling Feet
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, Armors.wildlingArmorSet.armorSet().feet)
                 .pattern("R R")
                 .pattern("Z Z")
@@ -148,11 +124,6 @@ public class BerserkerRecipeProvider extends FabricRecipeProvider {
                 .criterion("has_wolf_fur", conditionsFromTag(WOLF_FUR_TAG))
                 .offerTo(exporter, Identifier.of(MOD_ID, "wildling_feet"));
 
-        // ==========================================
-        // NORTHLING ARMOR SET
-        // ==========================================
-
-        // Northling Head
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, Armors.northlingArmorSet.armorSet().head)
                 .pattern("R R")
                 .pattern("WRW")
@@ -162,7 +133,6 @@ public class BerserkerRecipeProvider extends FabricRecipeProvider {
                 .criterion("has_polar_bear_fur", conditionsFromTag(POLAR_BEAR_FUR_TAG))
                 .offerTo(exporter, Identifier.of(MOD_ID, "northling_head"));
 
-        // Northling Chest
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, Armors.northlingArmorSet.armorSet().chest)
                 .pattern("R R")
                 .pattern("WRW")
@@ -173,7 +143,6 @@ public class BerserkerRecipeProvider extends FabricRecipeProvider {
                 .criterion("has_polar_bear_fur", conditionsFromTag(POLAR_BEAR_FUR_TAG))
                 .offerTo(exporter, Identifier.of(MOD_ID, "northling_chest"));
 
-        // Northling Legs
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, Armors.northlingArmorSet.armorSet().legs)
                 .pattern("WRW")
                 .pattern("R R")
@@ -184,7 +153,6 @@ public class BerserkerRecipeProvider extends FabricRecipeProvider {
                 .criterion("has_polar_bear_fur", conditionsFromTag(POLAR_BEAR_FUR_TAG))
                 .offerTo(exporter, Identifier.of(MOD_ID, "northling_legs"));
 
-        // Northling Feet
         ShapedRecipeJsonBuilder.create(RecipeCategory.COMBAT, Armors.northlingArmorSet.armorSet().feet)
                 .pattern("R R")
                 .pattern("Z Z")

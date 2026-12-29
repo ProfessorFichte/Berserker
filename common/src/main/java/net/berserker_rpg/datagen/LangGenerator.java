@@ -20,23 +20,19 @@ public class LangGenerator extends FabricLanguageProvider {
 
     @Override
     public void generateTranslations(RegistryWrapper.WrapperLookup registryLookup, TranslationBuilder builder) {
-        // Item Group
         builder.add("itemGroup." + MOD_ID + ".general", "Berserker");
 
-        // Spell Book and Scroll
         builder.add("item." + MOD_ID + ".spell_book/berserker", "Ancient Rune Tome");
         builder.add("item.berserker_rpg.spell_book/berserker.spell_binding.description",
                 "Spell Book of Berserkers, using raid axe's and other high damage weapons. The Berserker is all about high physical melee damage.\n- Strengths: High damage output.\n- Weaknesses: Ranged Enemies\n- Equipment: Light Armor");
         builder.add("item." + MOD_ID + ".spell_scroll/berserker", "Berserker Rune Scroll");
 
-        // Weapons
         WeaponsRegister.entries.forEach(entry -> {
             if (entry.item() != null && entry.translatedName() != null && !entry.translatedName().isEmpty()) {
                 builder.add(entry.item(), entry.translatedName());
             }
         });
 
-        // Armors
         Armors.entries.forEach(entry -> {
             var set = entry.armorSet();
             if (set.headTranslation != null && !set.headTranslation.isEmpty()) {
@@ -53,7 +49,6 @@ public class LangGenerator extends FabricLanguageProvider {
             }
         });
 
-        // Effects
         BerserkerEffects.entries.forEach(entry -> {
             if (entry.title != null && !entry.title.isEmpty()) {
                 builder.add(entry.effect.getTranslationKey(), entry.title);
@@ -63,7 +58,6 @@ public class LangGenerator extends FabricLanguageProvider {
             }
         });
 
-        // Spells
         BerserkerSpells.entries.forEach(entry -> {
             var id = entry.id();
             if (entry.title() != null && !entry.title().isEmpty()) {
@@ -74,12 +68,9 @@ public class LangGenerator extends FabricLanguageProvider {
             }
         });
 
-        // Equipment Set
         builder.add("equipment_set." + MOD_ID + ".warlord", "Raging Warlord");
 
-        // Death message
         builder.add("death.attack.berserker_cost", "%1$s collapsed from exhaustion.");
-        // Advancements
         for (var entry : BerserkerAdvancementDataGen.getEntries()) {
             builder.add(entry.titleKey(), entry.title());
             builder.add(entry.descriptionKey(), entry.description());

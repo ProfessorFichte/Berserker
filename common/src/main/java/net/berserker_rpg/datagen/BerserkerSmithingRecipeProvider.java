@@ -23,11 +23,6 @@ public class BerserkerSmithingRecipeProvider extends SmithingRecipeGenerator {
 
     @Override
     public void generate() {
-        // ==========================================
-        // VANILLA NETHERITE UPGRADES (No conditions)
-        // ==========================================
-
-        // Netherite Berserker Axe
         createSimpleSmithingRecipe(
                 "netherite_berserker_axe",
                 WeaponsRegister.diamond_berserker_axe.item(),
@@ -36,7 +31,6 @@ public class BerserkerSmithingRecipeProvider extends SmithingRecipeGenerator {
                 WeaponsRegister.netherite_berserker_axe.item()
         );
 
-        // Netherite Northling Armor Set (4 pieces)
         createSimpleArmorSetUpgrade(
                 "netherite_northling",
                 Armors.northlingArmorSet.armorSet(),
@@ -44,10 +38,6 @@ public class BerserkerSmithingRecipeProvider extends SmithingRecipeGenerator {
                 Items.NETHERITE_INGOT,
                 Armors.netheriteNorthlingArmorSet.armorSet()
         );
-
-        // ==========================================
-        // BETTER NETHER MOD - Ruby Berserker Axe
-        // ==========================================
 
         Item rubyAxe = WeaponsRegister.entries.stream()
                 .filter(e -> e.id().getPath().equals("ruby_berserker_axe"))
@@ -66,15 +56,6 @@ public class BerserkerSmithingRecipeProvider extends SmithingRecipeGenerator {
             );
         }
 
-        // ==========================================
-        // BETTER END MOD - Aeternium Berserker Axe (CRAFTING ONLY - No smithing recipe needed)
-        // ==========================================
-
-        // ==========================================
-        // LOOT N EXPLORE MOD - Boss Berserker Axes
-        // ==========================================
-
-        // Glacial Berserker Axe (Frost Monarch)
         Item glacialAxe = WeaponsRegister.entries.stream()
                 .filter(e -> e.id().getPath().equals("glacial_berserker_axe"))
                 .findFirst()
@@ -92,7 +73,6 @@ public class BerserkerSmithingRecipeProvider extends SmithingRecipeGenerator {
             );
         }
 
-        // Ender Dragon Berserker Axe
         Item enderDragonAxe = WeaponsRegister.entries.stream()
                 .filter(e -> e.id().getPath().equals("ender_dragon_berserker_axe"))
                 .findFirst()
@@ -110,7 +90,6 @@ public class BerserkerSmithingRecipeProvider extends SmithingRecipeGenerator {
             );
         }
 
-        // Elder Guardian Berserker Axe
         Item elderGuardianAxe = WeaponsRegister.entries.stream()
                 .filter(e -> e.id().getPath().equals("elder_guardian_berserker_axe"))
                 .findFirst()
@@ -128,7 +107,6 @@ public class BerserkerSmithingRecipeProvider extends SmithingRecipeGenerator {
             );
         }
 
-        // Wither Berserker Axe
         Item witherAxe = WeaponsRegister.entries.stream()
                 .filter(e -> e.id().getPath().equals("wither_berserker_axe"))
                 .findFirst()
@@ -146,12 +124,7 @@ public class BerserkerSmithingRecipeProvider extends SmithingRecipeGenerator {
             );
         }
 
-        // ==========================================
-        // ARMORY RPGS MOD - Warlord Armor Set
-        // ==========================================
-
         if (Armors.warlordArmorSet != null) {
-            // From Northling to Warlord
             createArmorSetUpgrade(
                     "smithing_northling",
                     Armors.northlingArmorSet.armorSet(),
@@ -161,7 +134,6 @@ public class BerserkerSmithingRecipeProvider extends SmithingRecipeGenerator {
                     "armory_rpgs"
             );
 
-            // From Netherite Northling to Warlord
             createArmorSetUpgrade(
                     "smithing_netherite_northling",
                     Armors.netheriteNorthlingArmorSet.armorSet(),

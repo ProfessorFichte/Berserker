@@ -336,14 +336,12 @@ public class BerserkerDataGen implements DataGeneratorEntrypoint {
             super(output);
         }
 
-        // Custom model with parent for raid axes
         private static final Model RAID_AXE_MODEL = new Model(
                 Optional.of(Identifier.of(MOD_ID, "item/raid_axe_model")),
                 Optional.empty(),
                 TextureKey.LAYER0
         );
 
-        // Handheld model for swords
         private static final Model HANDHELD_MODEL = new Model(
                 Optional.of(Identifier.ofVanilla("item/handheld")),
                 Optional.empty(),
@@ -356,14 +354,12 @@ public class BerserkerDataGen implements DataGeneratorEntrypoint {
 
         @Override
         public void generateItemModels(ItemModelGenerator itemModelGenerator) {
-            // Armors
             Armors.entries.forEach(entry -> {
                 for (var piece: entry.armorSet().pieces()) {
                     itemModelGenerator.register((Item) piece, Models.GENERATED);
                 }
             });
 
-            // Weapons with custom parent
             WeaponsRegister.entries.forEach(entry -> {
                 if (entry.item() != null) {
                     if (entry.name().contains("berserker_axe")) {

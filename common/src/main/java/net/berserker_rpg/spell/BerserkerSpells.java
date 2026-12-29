@@ -70,7 +70,6 @@ public class BerserkerSpells {
 
     public static final String BRUTE =  "brute";
     public static final String FANATIC = "fanatic";
-    ///MODIFIERS
     public static Entry improved_bloody_strike = add(improved_bloody_strike());
     private static Entry improved_bloody_strike() {
         var id = Identifier.of(MOD_ID, "improved_bloody_strike");
@@ -327,9 +326,8 @@ public class BerserkerSpells {
     private static Entry northerners_guillotine() {
         var id = Identifier.of(MOD_ID, "northerners_guillotine");
         var title = "Northerners Guillotine";
-        // `BASE_DAMAGE_MULTIPLIER` is a compile-time constant, so its percentage is baked straight into
-        // the description. Baked literals must escape `%` as `%%` (the lang value goes through
-        // `String.format`) — hence `bakedPercent`, not `percent`.
+        // Baked into the description, so `%` has to be escaped for String.format.
+        // `bakedPercent` does that, `percent` doesn't.
         var description = "Leaps to the target, striking a lethal blow. Deals "
                 + TooltipTokens.bakedPercent(NortherhersGuillotineImpact.BASE_DAMAGE_MULTIPLIER - 1F)
                 + " bonus damage, increasing by {damage_per_amplifier} for every level of a harmful effect on the target. " +
@@ -386,8 +384,7 @@ public class BerserkerSpells {
         return new Entry(id, spell, title, description, Book.BERSERKER);
     }
 
-    /// Percentages injected here land *after* translation, so their `%` must NOT be doubled — unlike a
-    /// percentage baked into a description literal, which uses `TooltipTokens.bakedPercent`.
+    // Values injected here land after translation, so their `%` must not be doubled.
     public static void registerTooltipTokens() {
         TooltipTokens.registerCustom(bloody_strike.id(), args -> args.description()
                 .replace("{self_damage}", TooltipTokens.percent(tweaksConfig.value.bloody_strike_self_damage)));
